@@ -1,0 +1,19 @@
+{
+  "name": "@repo/template-engine",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "miniProject": {
+    "schemaVersion": 1,
+    "kind": "concept",
+    "status": "active",
+    "langs": [
+      "js"
+    ],
+    "description": "Template Engine – Build Your Own Simple Template Compiler"
+  },
+  "scripts": {
+    "start": "node js/main.js",
+    "start:js": "node js/main.js"
+  }
+}

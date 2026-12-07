@@ -1,0 +1,5 @@
+{
+  "label": "TypeScript Concept",
+  "description": "A single-file TypeScript concept runnable with Bun",
+  "postInstall": "pnpm install"
+}

@@ -41,8 +41,8 @@ the code, run it, break it, rebuild it.
 | 2   | **Cars Showcase**            | Gallery   | Intermediate | ✅     | [→](projects/Cars)                     |
 | 3   | **Gradient Color Generator** | Tool      | Beginner     | ✅     | [→](projects/Gradient-Color-Generator) |
 | 4   | **Typing Animation**         | Effect    | Intermediate | ✅     | [→](projects/Text-Typing-Effect)       |
-| 5   | **Tusi Couple**         | Geometry    | Intermediate |  ✅    | [→](projects/tusi-couple/)       |
-| 6   | **Drag & Drop List**         | Component    | Intermediate |  ⏳    | [→](projects/)       |
+| 5   | **Tusi Couple**              | Geometry  | Intermediate | ✅     | [→](projects/tusi-couple/)             |
+| 6   | **Drag & Drop List**         | Component | Intermediate | ⏳     | [→](projects/)                         |
 
 ### 🔧 Utilities
 
@@ -87,7 +87,7 @@ the code, run it, break it, rebuild it.
 | 1   | **Custom `bind` / `call` / `apply`** | Polyfills              | Advanced   | ✅     | [→](projects/costum-call-bind-apply/)          |
 | 2   | **`Object.create` polyfill**         | Prototypal inheritance | Advanced   | ✅     | [→](projects/prototype-chain-inheritance-new/) |
 | 3   | **Execution Order Visualizer**       | Event loop             | Advanced   | ✅     | [→](projects/event-loop/)                      |
-| 4   | **Custom Lazy Evaluation**           | Core concepts          | Advanced   | ✅     | [→](projects/custom-lazy‑evaluation/)          |
+| 4   | **Custom Lazy Evaluation**           | Core concepts          | Advanced   | ✅     | [→](projects/custom-lazy-evaluation/)          |
 
 ### 🛍 Data Structures & Algorithms
 
@@ -106,25 +106,36 @@ the code, run it, break it, rebuild it.
 ```bash
 git clone https://github.com/arxja/dojo.git
 cd dojo
-pnpm install # installs every project in the workspace at once
+pnpm install
 ```
 
-Then open any project. Most are plain HTML/CSS/JS and need no build step:
+List available templates or create a project:
 
 ```bash
-cd projects/Flappy-Bird
-
-open index.html # macOS
-start index.html # Windows
-xdg-open index.html # Linux
+pnpm new
+pnpm new concept-ts sample-concept
+cd projects/sample-concept
+bun run start
+pnpm test
 ```
 
-Projects that use a bundler or a server (Vite, Next.js, Express, Bun) have their own
-README with the exact commands. Dependencies are shared at the workspace root, so
-installing a new project is always just `pnpm install` at the top.
+Navigate with `cd projects/`. Concept projects use Bun for TypeScript and Node for JavaScript.
+Static projects can be opened directly or served locally.
 
-Projects that use a bundler or a server (Vite, Next.js, Express, Bun) have their own
-README with the exact commands.
+Run all workspace tests:
+
+```bash
+pnpm -r test
+```
+
+Import another workspace project by package name:
+
+```js
+import { something } from "@repo/another-project";
+```
+
+Use `workspace:*` for workspace package dependencies. Full framework applications live in
+`projects/apps/`.
 
 ---
 

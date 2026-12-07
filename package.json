@@ -1,26 +1,17 @@
 {
-  "name": "web-based-mini-projects",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "name": "dojo",
   "scripts": {
     "new": "node scripts/new.mjs",
-    "tp": "node scripts/tp.mjs"
+    "test": "vitest run"
   },
-  "keywords": [],
   "author": "Arash Jafari",
   "license": "MIT",
-  "devEngines": {
-    "packageManager": {
-      "name": "pnpm",
-      "version": "^11.17.0",
-      "onFail": "download"
-    }
+  "dependencies": {
+    "vitest": "catalog:"
   },
   "devDependencies": {
     "@inquirer/prompts": "^7.0.0",
-    "picocolors": "^1.1.0",
-    "execa": "^9.4.0"
+    "ajv": "^8.20.0"
   },
   "type": "module"
 }

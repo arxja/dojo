@@ -1,0 +1,19 @@
+{
+  "name": "@repo/mini-router",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "miniProject": {
+    "schemaVersion": 1,
+    "kind": "concept",
+    "status": "active",
+    "langs": [
+      "js"
+    ],
+    "description": "Mini-Router with Trie (Custom Routing Engine)"
+  },
+  "scripts": {
+    "start": "node js/main.js",
+    "start:js": "node js/main.js"
+  }
+}

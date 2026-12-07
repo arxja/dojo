@@ -1,0 +1,5 @@
+{
+  "label": "JavaScript Concept",
+  "description": "A single-file JavaScript concept runnable with Node",
+  "postInstall": "pnpm install"
+}

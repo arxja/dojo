@@ -1,124 +1,163 @@
 #!/usr/bin/env node
-import { select, input, confirm } from "@inquirer/prompts";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import pc from "picocolors";
+import { spawn } from "node:child_process";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.resolve(__dirname, "..");
-const TEMPLATES_DIR = path.join(ROOT, "templates");
-const PROJECTS_DIR = path.join(ROOT, "projects");
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const TEMPLATES = path.join(ROOT, "templates");
+const PROJECTS = path.join(ROOT, "projects");
 
-async function discoverTemplates() {
-  const entries = await fs.readdir(TEMPLATES_DIR, { withFileTypes: true });
-  const out = [];
-  for (const e of entries) {
-    if (!e.isDirectory()) continue;
-    const dir = path.join(TEMPLATES_DIR, e.name);
-    let meta = { label: e.name, description: "" };
+const templateMeta = {
+  vanilla: { kind: "web-static", langs: ["js"] },
+  react: { kind: "component", langs: ["ts"] },
+  "concept-js": { kind: "concept", langs: ["js"] },
+  "concept-ts": { kind: "concept", langs: ["ts"] },
+  "web-static": { kind: "web-static", langs: ["js"] },
+};
+
+async function listTemplates() {
+  const entries = await fs.readdir(TEMPLATES, { withFileTypes: true });
+  for (const entry of entries) {
+    if (!entry.isDirectory()) continue;
+    const metaFile = path.join(TEMPLATES, entry.name, "template.json");
     try {
-      const raw = await fs.readFile(path.join(dir, "template.json"), "utf8");
-      meta = { ...meta, ...JSON.parse(raw) };
+      const meta = JSON.parse(await fs.readFile(metaFile, "utf8"));
+      console.log(`${entry.name}\t${meta.label}\t${meta.description}`);
     } catch {}
-    out.push({ id: e.name, dir, ...meta });
   }
-  return out;
 }
 
-async function copyTemplate(src, dest, vars) {
+function pascal(name) {
+  return name
+    .split(/[-_]/)
+    .filter(Boolean)
+    .map((part) => part[0].toUpperCase() + part.slice(1))
+    .join("");
+}
+
+async function copyTemplate(source, dest, vars) {
   await fs.mkdir(dest, { recursive: true });
-  for (const entry of await fs.readdir(src, { withFileTypes: true })) {
-    if (entry.name === "template.json") continue;
-    const s = path.join(src, entry.name);
-    const d = path.join(dest, entry.name);
-    if (entry.isDirectory()) {
-      await copyTemplate(s, d, vars);
+  for (const entry of await fs.readdir(source, { withFileTypes: true })) {
+    if (
+      entry.name === "template.json" ||
+      entry.name === "node_modules" ||
+      entry.name.endsWith("pnpm-lock.yaml") ||
+      entry.name.endsWith("package-lock.json") ||
+      entry.name.endsWith("yarn.lock")
+    )
       continue;
-    }
-    const buf = await fs.readFile(s);
-    try {
-      const text = buf.toString("utf8");
-      if (text.includes("\uFFFD")) throw new Error("binary");
-      const replaced = text.replace(
-        /\{\{\s*([\w-]+)\s*\}\}/g,
-        (_, k) => vars[k] ?? "",
-      );
-      await fs.writeFile(d, replaced);
-    } catch {
-      await fs.writeFile(d, buf);
+    const sourcePath = path.join(source, entry.name);
+    const replacedName = entry.name
+      .replace(/\{\{\s*name\s*\}\}/g, vars.name)
+      .replace(/\{\{\s*Name\s*\}\}/g, vars.Name)
+      .replace(/\{\{\s*lang\s*\}\}/g, vars.lang);
+    const destPath = path.join(dest, replacedName);
+    if (entry.isDirectory()) await copyTemplate(sourcePath, destPath, vars);
+    else {
+      const text = await fs.readFile(sourcePath, "utf8");
+      const replaced = text
+        .replace(/\{\{\s*name\s*\}\}/g, vars.name)
+        .replace(/\{\{\s*Name\s*\}\}/g, vars.Name)
+        .replace(/\{\{\s*lang\s*\}\}/g, vars.lang);
+      await fs.writeFile(destPath, replaced);
     }
   }
 }
 
-async function main() {
-  const templates = await discoverTemplates();
-  if (!templates.length) {
-    console.error(pc.red(`No templates found in ${TEMPLATES_DIR}`));
-    process.exit(1);
-  }
-
-  const templateId = await select({
-    message: "Pick a template",
-    choices: templates.map((t) => ({
-      name: `${t.label}  ${pc.gray(t.description)}`,
-      value: t.id,
-    })),
-  });
-
-  const name = await input({
-    message: "Project name",
-    validate: (v) =>
-      /^[a-z0-9][a-z0-9-_]*$/i.test(v) || "Use letters, numbers, - or _",
-  });
-
-  const dest = path.join(PROJECTS_DIR, name);
-  try {
-    await fs.access(dest);
-    console.error(pc.red(`Destination already exists: ${dest}`));
-    process.exit(1);
-  } catch {}
-
-  const template = templates.find((t) => t.id === templateId);
-  await copyTemplate(template.dir, dest, { name });
-
-  console.log(pc.green(`✔ Created projects/${name}`));
-
-  const createdPackageJson = await fs
-    .access(path.join(dest, "package.json"))
-    .then(
-      () => true,
-      () => false,
+function run(command, args, cwd) {
+  return new Promise((resolve, reject) => {
+    const child = spawn(command, args, { cwd, stdio: "inherit", shell: true });
+    child.on("error", reject);
+    child.on("exit", (code) =>
+      code === 0
+        ? resolve()
+        : reject(new Error(`${command} exited with code ${code}`)),
     );
-
-  if (template.postInstall) {
-    const run = await confirm({
-      message: `Run "${template.postInstall}" inside projects/${name}?`,
-      default: true,
-    });
-    if (run) {
-      const { execa } = await import("execa");
-      await execa(template.postInstall, {
-        cwd: dest,
-        stdio: "inherit",
-        shell: true,
-      });
-    }
-  }
-
-  if (createdPackageJson && !template.postInstall) {
-    const run = await confirm({
-      message: 'Run "pnpm install" at the workspace root?',
-      default: true,
-    });
-    if (run) {
-      const { execa } = await import("execa");
-      await execa("pnpm", ["install"], { cwd: ROOT, stdio: "inherit" });
-    }
-  }
+  });
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
+const args = process.argv.slice(2);
+if (!args.length) {
+  await listTemplates();
+  process.exit(0);
+}
+
+let templateName = args[0];
+let projectName = args[1];
+
+if (!projectName) {
+  const { select, input } = await import("@inquirer/prompts");
+  const entries = await fs.readdir(TEMPLATES, { withFileTypes: true });
+  const choices = [];
+  for (const entry of entries) {
+    if (!entry.isDirectory()) continue;
+    try {
+      const meta = JSON.parse(
+        await fs.readFile(
+          path.join(TEMPLATES, entry.name, "template.json"),
+          "utf8",
+        ),
+      );
+      choices.push({
+        name: `${meta.label}  ${meta.description}`,
+        value: entry.name,
+      });
+    } catch {}
+  }
+  templateName = await select({ message: "Pick a template", choices });
+  projectName = await input({
+    message: "Project name",
+    validate: (value) =>
+      /^[a-z0-9][a-z0-9-]*$/.test(value) ||
+      "Use kebab-case ASCII letters and numbers",
+  });
+}
+
+if (!templateMeta[templateName])
+  throw new Error(`Unknown template: ${templateName}`);
+if (!/^[a-z0-9][a-z0-9-]*$/.test(projectName))
+  throw new Error("Project name must be kebab-case ASCII");
+
+const source = path.join(TEMPLATES, templateName);
+const dest = path.join(PROJECTS, projectName);
+try {
+  await fs.access(dest);
+  throw new Error(`Destination already exists: ${dest}`);
+} catch (error) {
+  if (error.code !== "ENOENT") throw error;
+}
+
+await fs.mkdir(PROJECTS, { recursive: true });
+const meta = JSON.parse(
+  await fs.readFile(path.join(source, "template.json"), "utf8"),
+);
+const mapped = templateMeta[templateName];
+await copyTemplate(source, dest, {
+  name: projectName,
+  Name: pascal(projectName),
+  lang: mapped.langs[0],
 });
+
+const packageFile = path.join(dest, "package.json");
+let pkg = {};
+try {
+  pkg = JSON.parse(await fs.readFile(packageFile, "utf8"));
+} catch {
+  pkg = { scripts: {} };
+}
+pkg.name = `@repo/${projectName}`;
+pkg.private = true;
+pkg.version = pkg.version || "0.0.0";
+pkg.type = "module";
+pkg.miniProject = {
+  schemaVersion: 1,
+  kind: mapped.kind,
+  status: "active",
+  langs: mapped.langs,
+  description: `${pascal(projectName)} mini project`,
+};
+await fs.writeFile(packageFile, `${JSON.stringify(pkg, null, 2)}\n`);
+
+if (meta.postInstall) await run(meta.postInstall, [], dest);
+console.log(`Created projects/${projectName}`);

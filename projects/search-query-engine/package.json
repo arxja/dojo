@@ -1,0 +1,19 @@
+{
+  "name": "@repo/search-query-engine",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "miniProject": {
+    "schemaVersion": 1,
+    "kind": "concept",
+    "status": "active",
+    "langs": [
+      "js"
+    ],
+    "description": "Search Query Engine 🔍"
+  },
+  "scripts": {
+    "start": "node js/main.js",
+    "start:js": "node js/main.js"
+  }
+}

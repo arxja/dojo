@@ -1,0 +1,19 @@
+{
+  "name": "@repo/priority-queue",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "miniProject": {
+    "schemaVersion": 1,
+    "kind": "concept",
+    "status": "active",
+    "langs": [
+      "js"
+    ],
+    "description": "Priority Task Scheduler"
+  },
+  "scripts": {
+    "start": "node js/main.js",
+    "start:js": "node js/main.js"
+  }
+}

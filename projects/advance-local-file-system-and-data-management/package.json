@@ -1,5 +1,5 @@
 {
-  "name": "advance-local-file-system-and-data-management",
+  "name": "@repo/advance-local-file-system-and-data-management",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
@@ -7,11 +7,22 @@
     "lib": "lib"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "demo": "node index.js"
+    "demo": "node index.js",
+    "start": "node js/main.js",
+    "start:js": "node js/main.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "module"
+  "type": "module",
+  "private": true,
+  "miniProject": {
+    "schemaVersion": 1,
+    "kind": "concept",
+    "status": "active",
+    "langs": [
+      "js"
+    ],
+    "description": "advance-local-file-system-and-data-management mini project"
+  }
 }
