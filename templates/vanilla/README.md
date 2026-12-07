@@ -58,3 +58,19 @@ project-name/
 ## 📝 License
 
 MIT
+
+# {{Name}}
+
+A vanilla JavaScript project served by Vite and created from the `vanilla` template.
+
+## Run
+
+```bash
+pnpm dev
+```
+
+## Test
+
+```bash
+pnpm test
+```

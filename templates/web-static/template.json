@@ -1,0 +1,5 @@
+{
+  "label": "Web Static",
+  "description": "A plain HTML, CSS, and JavaScript browser project",
+  "postInstall": ""
+}
