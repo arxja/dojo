@@ -67,18 +67,18 @@ Learning Outcomes: What skills will this teach?
 
 ### Types of Contributions
 
-| Type | Description | Impact |
-|------|-------------|--------|
-| 🆕 **New Project** | Add a new mini project | ⭐ High |
-| 🧩 **New Template** | Add a scaffold for a new stack | ⭐ High |
-| 🐛 **Bug Fixes** | Fix bugs in existing projects | ⭐ High |
-| ✨ **Features** | Add features to existing projects | ⭐ Medium |
-| 📝 **Documentation** | Improve READMEs, comments, guides | ⭐ Medium |
-| 🎨 **UI/UX Improvements** | Better styling, responsiveness | ⭐ Medium |
-| ⚡ **Performance** | Optimize code, reduce load times | ⭐ Low–Medium |
-| 🔧 **Refactoring** | Clean up code, improve structure | ⭐ Low |
-| 🧪 **Testing** | Add tests and fix edge cases | ⭐ Low |
-| 🛠 **Tooling** | Improve `scripts/` helpers | ⭐ Medium |
+| Type                      | Description                       | Impact        |
+| ------------------------- | --------------------------------- | ------------- |
+| 🆕 **New Project**        | Add a new mini project            | ⭐ High       |
+| 🧩 **New Template**       | Add a scaffold for a new stack    | ⭐ High       |
+| 🐛 **Bug Fixes**          | Fix bugs in existing projects     | ⭐ High       |
+| ✨ **Features**           | Add features to existing projects | ⭐ Medium     |
+| 📝 **Documentation**      | Improve READMEs, comments, guides | ⭐ Medium     |
+| 🎨 **UI/UX Improvements** | Better styling, responsiveness    | ⭐ Medium     |
+| ⚡ **Performance**        | Optimize code, reduce load times  | ⭐ Low–Medium |
+| 🔧 **Refactoring**        | Clean up code, improve structure  | ⭐ Low        |
+| 🧪 **Testing**            | Add tests and fix edge cases      | ⭐ Low        |
+| 🛠 **Tooling**            | Improve `scripts/` helpers        | ⭐ Medium     |
 
 ### Priority Areas
 
@@ -115,27 +115,22 @@ playground/
 │       └── README.md
 │
 ├── templates/               # Scaffolds used by `pnpm new`
-│   ├── vanilla-js/
+│   ├── vanilla/
 │   │   ├── template.json
-│   │   ├── index.html
-│   │   └── main.js
-│   └── express-api/
+│   │   ├── README.md
+│   │   └── index.html
+│   └── concept-ts/
 │       ├── template.json
-│       └── src/
+│       ├── README.md
+│       └── ts/
 │
 ├── scripts/                 # Repo tooling
-│   ├── new.mjs              # Project scaffold wizard
-│   ├── tp.mjs               # Fuzzy-jump helper (Node side)
-│   ├── shell-install.mjs    # Wires `tp` into your rc file
-│   └── shell/
-│       ├── tp.bash
-│       ├── tp.fish
-│       └── tp.ps1
+│   └── new.mjs
 │
-├── docs/
-│   └── scripts.md           # Usage of `pnpm new` and `tp`
+├── schemas/
+│   └── mini-project.schema.json
 │
-└── assets/                  # Shared assets
+└── projects/apps/          # Full framework applications
 ```
 
 Naming rules:
@@ -148,26 +143,14 @@ Naming rules:
 
 ## 🛠 Scripts
 
-Two helpers live in `scripts/`. Full usage: [`docs/scripts.md`](./docs/scripts.md).
-
-### `pnpm new`
-
-Interactive scaffold. Pick a template, type a name, done. Creates `projects/<name>` from
-`templates/<id>/` and runs the template's `postInstall` if the template defines one.
+Use `pnpm new` to list templates or create a project:
 
 ```bash
 pnpm new
+pnpm new concept-ts sample-concept
 ```
 
-### `tp`
-
-Fuzzy-jump to a project. Must be installed as a shell function once — see
-[`docs/scripts.md`](./docs/scripts.md#tp--fuzzy-jump-to-a-project).
-
-```bash
-tp              # fuzzy prompt, Enter to jump
-tp web          # non-interactive: first project matching "web"
-```
+Navigate normally with `cd projects/`. Run project commands through the scripts in its package manifest.
 
 ---
 
@@ -199,14 +182,20 @@ tp web          # non-interactive: first project matching "web"
 
 ```css
 /* ✅ DO — meaningful class names */
-.game-container { }
-.score-display { }
-.restart-button { }
+.game-container {
+}
+.score-display {
+}
+.restart-button {
+}
 
 /* ❌ DON'T — generic, meaningless names */
-.box { }
-.thing { }
-.btn1 { }
+.box {
+}
+.thing {
+}
+.btn1 {
+}
 ```
 
 #### JavaScript / TypeScript
@@ -221,10 +210,12 @@ function calculateFinalScore(baseScore, multiplier) {
 // ✅ DO — comment non-obvious logic
 // AABB collision (Axis-Aligned Bounding Box)
 function checkCollision(a, b) {
-  return a.x < b.x + b.width &&
-         a.x + a.width > b.x &&
-         a.y < b.y + b.height &&
-         a.y + a.height > b.y;
+  return (
+    a.x < b.x + b.width &&
+    a.x + a.width > b.x &&
+    a.y < b.y + b.height &&
+    a.y + a.height > b.y
+  );
 }
 
 // ❌ DON'T — vague names, long functions, no comments
@@ -268,23 +259,23 @@ pub fn load_config(path: &Path) -> Result<Config, ConfigError> {
 
 Requirements depend on the project type. Every project **must**:
 
-| # | Requirement | Description |
-|---|-------------|-------------|
-| 1 | ✅ **`README.md`** | Follows the project README template (below). |
-| 2 | ✅ **Self-contained** | All assets live inside the project folder. |
-| 3 | ✅ **Runs from a clean clone** | Exact commands documented in the README. |
-| 4 | ✅ **Clean console / logs** | No errors or leftover `console.log` / `println!` / `fmt.Println` in normal operation. |
-| 5 | ✅ **No secrets, no huge binaries** | Everything is committable. |
+| #   | Requirement                         | Description                                                                           |
+| --- | ----------------------------------- | ------------------------------------------------------------------------------------- |
+| 1   | ✅ **`README.md`**                  | Follows the project README template (below).                                          |
+| 2   | ✅ **Self-contained**               | All assets live inside the project folder.                                            |
+| 3   | ✅ **Runs from a clean clone**      | Exact commands documented in the README.                                              |
+| 4   | ✅ **Clean console / logs**         | No errors or leftover `console.log` / `println!` / `fmt.Println` in normal operation. |
+| 5   | ✅ **No secrets, no huge binaries** | Everything is committable.                                                            |
 
 Additional requirements per stack:
 
-| Stack | Must also |
-|-------|-----------|
+| Stack             | Must also                                                                                                                                                                                          |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Web (vanilla)** | Have an `index.html` that works when opened directly. Be responsive on mobile, tablet, and desktop. Test in Chrome, Firefox, and Safari. Have **no** npm dependencies unless explicitly justified. |
-| **Node / TS** | Have a working `build` and `dev` script. Include the lockfile. Not require global installs. |
-| **Go** | Have a working `go build ./...` and `go vet ./...`. Module path and `go.mod` are committed. |
-| **Rust** | Have a working `cargo build` and `cargo clippy` with no warnings. `Cargo.lock` committed for bins. |
-| **Other** | Add a template (see below) so others can reproduce the setup. |
+| **Node / TS**     | Have a working `build` and `dev` script. Include the lockfile. Not require global installs.                                                                                                        |
+| **Go**            | Have a working `go build ./...` and `go vet ./...`. Module path and `go.mod` are committed.                                                                                                        |
+| **Rust**          | Have a working `cargo build` and `cargo clippy` with no warnings. `Cargo.lock` committed for bins.                                                                                                 |
+| **Other**         | Add a template (see below) so others can reproduce the setup.                                                                                                                                      |
 
 ### Optional, but encouraged
 
@@ -324,6 +315,7 @@ Pick the emoji that fits: 🎮 (game), 🎨 (UI/UX), 🔧 (utility), ⌨️ (CLI
 ## 🚀 Run Locally
 
 ### Web (vanilla)
+
 Open `index.html` in your browser. No installation required.
 
 ### Node / TypeScript
@@ -334,11 +326,13 @@ pnpm dev
 ```
 
 ### Go
+
 ```bash
 go run .
 ```
 
 ### Rust
+
 ```bash
 cargo run
 ```
@@ -448,19 +442,19 @@ Full details: [`docs/scripts.md`](./docs/scripts.md#pnpm-new--scaffold-a-project
 We loosely follow [Conventional Commits](https://www.conventionalcommits.org/). Use the
 prefix that matches the change:
 
-| Prefix | Usage |
-|--------|-------|
-| ✅ `feat:` | New project, template, or feature |
-| ✅ `fix:` | Bug fix |
-| ✅ `style:` | Code style, formatting (no behaviour change) |
-| ✅ `refactor:` | Code restructuring (no behaviour change) |
-| ✅ `perf:` | Performance improvement |
-| ✅ `docs:` | Documentation only |
-| ✅ `test:` | Adding or fixing tests |
-| ✅ `build:` | Build system, deps, lockfiles |
-| ✅ `ci:` | CI configuration |
-| ✅ `chore:` | Maintenance, tooling, misc |
-| ✅ `improve:` | Enhancement to an existing project |
+| Prefix         | Usage                                        |
+| -------------- | -------------------------------------------- |
+| ✅ `feat:`     | New project, template, or feature            |
+| ✅ `fix:`      | Bug fix                                      |
+| ✅ `style:`    | Code style, formatting (no behaviour change) |
+| ✅ `refactor:` | Code restructuring (no behaviour change)     |
+| ✅ `perf:`     | Performance improvement                      |
+| ✅ `docs:`     | Documentation only                           |
+| ✅ `test:`     | Adding or fixing tests                       |
+| ✅ `build:`    | Build system, deps, lockfiles                |
+| ✅ `ci:`       | CI configuration                             |
+| ✅ `chore:`    | Maintenance, tooling, misc                   |
+| ✅ `improve:`  | Enhancement to an existing project           |
 
 ### Examples
 
@@ -491,24 +485,28 @@ docs: Update [section]
 
 ```markdown
 ## 📝 Description
+
 Brief description of your changes.
 
 ## 🎯 Type of Change
+
 - [ ] New project
 - [ ] New template
 - [ ] Bug fix
 - [ ] Feature addition
 - [ ] Documentation
 - [ ] Tooling / scripts
-- [ ] Other: ____
+- [ ] Other: \_\_\_\_
 
 ## 🧩 Project Details (for new projects)
-- **Stack:**   Vanilla JS / TS / React / Node / Go / Rust / Other
+
+- **Stack:** Vanilla JS / TS / React / Node / Go / Rust / Other
 - **Category:** Game / UI-UX / Utility / CLI / Library
 - **Difficulty:** Beginner / Intermediate / Advanced
 - **Scaffolded with `pnpm new`?** Yes / No (explain)
 
 ## ✅ Checklist
+
 - [ ] Runs from a clean clone using the commands in its README
 - [ ] No console errors or leftover debug prints
 - [ ] `README.md` included and follows the template
@@ -517,9 +515,11 @@ Brief description of your changes.
 - [ ] Self-contained project folder
 
 ## 📸 Screenshots
+
 (Add before/after screenshots if applicable.)
 
 ## 🔗 Related Issues
+
 Closes #issue-number
 ```
 
@@ -529,18 +529,18 @@ Closes #issue-number
 
 Reviewers will check for:
 
-| # | Check | Details |
-|---|-------|---------|
-| 1 | 📁 **Structure** | Project follows folder conventions; name is kebab-case. |
-| 2 | 📖 **README** | Complete, follows the template, includes run instructions. |
-| 3 | 🧠 **Logic** | Clean, commented where non-obvious, error-free. |
-| 4 | 🏷️ **Semantics** | Correct idioms for the stack (semantic HTML, wrapped Go errors, no `unwrap` in lib code, etc.). |
-| 5 | ♿ **Accessibility** | Web projects: alt text, ARIA where needed, keyboard nav. |
-| 6 | 📵 **Dependencies** | Vanilla JS projects: none. Others: minimal and justified. |
-| 7 | 🚫 **Console** | No errors, no leftover debug output. |
-| 8 | 📊 **Main README** | Updated with the new entry. |
-| 9 | 🧩 **Template (if new)** | Discoverable, `template.json` valid, `postInstall` cross-platform. |
-| 10 | 🛠 **Scripts (if touched)** | `scripts/*` runs on Git Bash, macOS, Linux, PowerShell. |
+| #   | Check                       | Details                                                                                         |
+| --- | --------------------------- | ----------------------------------------------------------------------------------------------- |
+| 1   | 📁 **Structure**            | Project follows folder conventions; name is kebab-case.                                         |
+| 2   | 📖 **README**               | Complete, follows the template, includes run instructions.                                      |
+| 3   | 🧠 **Logic**                | Clean, commented where non-obvious, error-free.                                                 |
+| 4   | 🏷️ **Semantics**            | Correct idioms for the stack (semantic HTML, wrapped Go errors, no `unwrap` in lib code, etc.). |
+| 5   | ♿ **Accessibility**        | Web projects: alt text, ARIA where needed, keyboard nav.                                        |
+| 6   | 📵 **Dependencies**         | Vanilla JS projects: none. Others: minimal and justified.                                       |
+| 7   | 🚫 **Console**              | No errors, no leftover debug output.                                                            |
+| 8   | 📊 **Main README**          | Updated with the new entry.                                                                     |
+| 9   | 🧩 **Template (if new)**    | Discoverable, `template.json` valid, `postInstall` cross-platform.                              |
+| 10  | 🛠 **Scripts (if touched)** | `scripts/*` runs on Git Bash, macOS, Linux, PowerShell.                                         |
 
 ---
 
@@ -549,7 +549,7 @@ Reviewers will check for:
 - Ask questions in your issue or PR comments.
 - Look at existing projects in `projects/` for reference.
 - Read the Learning Path in the main README for complexity guidance.
-- For tooling (`pnpm new`, `tp`), see [`docs/scripts.md`](./docs/scripts.md).
+- For tooling, use `pnpm new` and see the template folders under `templates/`.
 
 ---
 
@@ -580,3 +580,17 @@ Every project you add helps someone learn.
 **[⬆ Back to top](#-contributing-to-the-playground)**
 
 </div>
+
+## 📏 Repository Rules
+
+- Use kebab-case ASCII names for project and template folders.
+- Every workspace project except `projects/apps/*` has a `miniProject` manifest in `package.json`.
+- The manifest must follow `schemas/mini-project.schema.json`: schema version `1`, a valid kind and status,
+  a non-empty `langs` array, and a description string.
+- Concept entries live under `js/main.js` or `ts/main.ts`; web-static files stay at the project root unless
+  an existing layout requires an adjustment.
+- Use vitest for unit and component tests. Component tests use Testing Library and jsdom. Do not add e2e frameworks.
+- Projects are packages: import one with `@repo/<name>` and `workspace:*` when a second project consumes it.
+- Do not create a shared package until a second consumer exists.
+- Templates are flat and self-contained. Each template has exactly `template.json` with `label`, `description`,
+  and `postInstall`, plus a template README and its scaffold files.
