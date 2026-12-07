@@ -1,0 +1,16 @@
+{
+  "name": "@repo/virtualized-list-engine",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "miniProject": {
+    "schemaVersion": 1,
+    "kind": "web-static",
+    "status": "active",
+    "langs": [
+      "js"
+    ],
+    "description": "Virtualized List Engine (Vanilla JS) ⚙"
+  },
+  "scripts": {}
+}

@@ -1,0 +1,16 @@
+{
+  "name": "@repo/Cars",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "miniProject": {
+    "schemaVersion": 1,
+    "kind": "web-static",
+    "status": "active",
+    "langs": [
+      "js"
+    ],
+    "description": "Traffic Race clone 🐦"
+  },
+  "scripts": {}
+}

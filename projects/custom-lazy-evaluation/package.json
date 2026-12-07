@@ -1,0 +1,19 @@
+{
+  "name": "@repo/custom-lazy-evaluation",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "miniProject": {
+    "schemaVersion": 1,
+    "kind": "concept",
+    "status": "active",
+    "langs": [
+      "js"
+    ],
+    "description": "custom-lazy-evaluation mini project"
+  },
+  "scripts": {
+    "start": "node js/main.js",
+    "start:js": "node js/main.js"
+  }
+}

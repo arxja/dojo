@@ -1,5 +1,5 @@
 {
-  "name": "loading-animation",
+  "name": "@repo/tusi-couple",
   "private": true,
   "type": "module",
   "scripts": {
@@ -8,6 +8,15 @@
     "preview": "vite preview"
   },
   "devDependencies": {
-    "vite": "^5.4.0"
+    "vite": "catalog:"
+  },
+  "miniProject": {
+    "schemaVersion": 1,
+    "kind": "web-static",
+    "status": "active",
+    "langs": [
+      "js"
+    ],
+    "description": "Tusi Couple — Interactive Mathematical Animation"
   }
 }

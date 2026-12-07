@@ -1,0 +1,16 @@
+{
+  "name": "@repo/async-task-queue",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "miniProject": {
+    "schemaVersion": 1,
+    "kind": "util",
+    "status": "active",
+    "langs": [
+      "js"
+    ],
+    "description": "async-task-queue mini project"
+  },
+  "scripts": {}
+}

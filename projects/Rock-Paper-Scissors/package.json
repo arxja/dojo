@@ -1,0 +1,16 @@
+{
+  "name": "@repo/Rock-Paper-Scissors",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "miniProject": {
+    "schemaVersion": 1,
+    "kind": "web-static",
+    "status": "active",
+    "langs": [
+      "js"
+    ],
+    "description": "Rock Paper Scissor clone 🐍"
+  },
+  "scripts": {}
+}

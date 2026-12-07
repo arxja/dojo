@@ -1,5 +1,5 @@
 {
-  "name": "reactive-system",
+  "name": "@repo/reactive-system",
   "module": "main.ts",
   "type": "module",
   "private": true,
@@ -7,6 +7,18 @@
     "@types/bun": "latest"
   },
   "peerDependencies": {
-    "typescript": "^5"
+    "typescript": "catalog:"
+  },
+  "miniProject": {
+    "schemaVersion": 1,
+    "kind": "concept",
+    "status": "active",
+    "langs": [
+      "ts"
+    ],
+    "description": "reactive-system"
+  },
+  "scripts": {
+    "start": "bun run ts/main.ts"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "name": "todo-api",
+  "name": "@repo/todo-api",
   "version": "1.0.0",
   "description": "A ToDo api with simple CRUD operations",
   "main": "index.js",
@@ -13,5 +13,15 @@
   "dependencies": {
     "express": "^5.2.1",
     "nodemon": "^3.1.14"
+  },
+  "private": true,
+  "miniProject": {
+    "schemaVersion": 1,
+    "kind": "concept",
+    "status": "active",
+    "langs": [
+      "js"
+    ],
+    "description": "Simple Todo API"
   }
 }
