@@ -83,7 +83,7 @@ the code, run it, break it, rebuild it.
 
 | #   | Project                              | Concept                | Difficulty | Status | View                                           |
 | --- | ------------------------------------ | ---------------------- | ---------- | ------ | ---------------------------------------------- |
-| 1   | **Custom `bind` / `call` / `apply`** | Polyfills              | Advanced   | ✅     | [→](projects/costum-call-bind-apply/)          |
+| 1   | **Custom `bind` / `call` / `apply`** | bedrock              | Advanced   | ✅     | [→](projects/costum-call-bind-apply/)          |
 | 2   | **`Object.create` polyfill**         | Prototypal inheritance | Advanced   | ✅     | [→](projects/prototype-chain-inheritance-new/) |
 | 3   | **Execution Order Visualizer**       | Event loop             | Advanced   | ✅     | [→](projects/event-loop/)                      |
 | 4   | **Custom Lazy Evaluation**           | Core concepts          | Advanced   | ✅     | [→](projects/custom-lazy-evaluation/)          |
